@@ -2,8 +2,7 @@
 //! Most of the daylight cycle code taken from the examples of `bevy_atmosphere`.
 
 use bevy::{
-  core_pipeline::experimental::taa::{TemporalAntiAliasPlugin, TemporalAntiAliasing},
-  prelude::*,
+  anti_aliasing::taa::{TemporalAntiAliasPlugin, TemporalAntiAliasing}, prelude::*
 };
 
 mod pirates;

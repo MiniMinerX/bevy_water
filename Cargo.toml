@@ -58,7 +58,7 @@ webgpu = ["bevy/webgpu"]
 [dependencies]
 anyhow = "1.0"
 
-bevy = { version = "0.16.0", default-features = false, features = [
+bevy = { version = "0.17.0-dev", git = "https://github.com/bevyengine/bevy.git", features = [
   "bevy_asset",
   "bevy_render",
   "bevy_pbr",
@@ -66,7 +66,7 @@ bevy = { version = "0.16.0", default-features = false, features = [
 ] }
 
 [dev-dependencies]
-bevy = { version = "0.16.0", features = [
+bevy = { version = "0.17.0-dev", git = "https://github.com/bevyengine/bevy.git", features = [
   "animation",
   "bevy_asset",
   "bevy_audio",
@@ -85,7 +85,7 @@ bevy = { version = "0.16.0", features = [
   "jpeg",
   "hdr",
   "ktx2",
-  "zstd",
+  "zstd_rust",
   "vorbis",
   "x11",
   "bevy_gizmos",
@@ -93,8 +93,8 @@ bevy = { version = "0.16.0", features = [
   "tonemapping_luts",
   "default_font",
 ] }
-bevy-inspector-egui = { version = "0.31" }
+bevy-inspector-egui = { git = "https://github.com/MiniMinerX/bevy-inspector-egui/", branch = "dev-0.17" }
 #bevy_atmosphere = { version = "0.13" }
 #bevy_prototype_debug_lines = { version = "0.11", features = ["3d"] }
-bevy_spectator = { version = "0.8" }
-bevy_panorbit_camera = { version = "0.20", features = ["bevy_egui"] }
+# bevy_spectator = { version = "0.8" }
+bevy_panorbit_camera = {git = "https://github.com/MiniMinerX/bevy_panorbit_camera/", branch = "dev-bevy-0.17.0"}

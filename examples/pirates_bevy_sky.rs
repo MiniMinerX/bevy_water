@@ -1,20 +1,22 @@
 //! Showcases dynamic ocean material + dynamic Sun/Atmosphere.
 //! Most of the daylight cycle code taken from the examples of `bevy_atmosphere`.
 
+use bevy::anti_aliasing::taa::{TemporalAntiAliasPlugin, TemporalAntiAliasing};
 #[cfg(feature = "depth_prepass")]
 use bevy::core_pipeline::prepass::DepthPrepass;
 
+use bevy::light::light_consts::lux;
+use bevy::light::DirectionalLightShadowMap;
+use bevy::mesh::{PlaneMeshBuilder, SphereKind, VertexAttributeValues};
 use bevy::pbr::wireframe::{Wireframe, WireframePlugin};
 use bevy::render::mesh::*;
 use bevy::{
   app::AppExit,
-  pbr::light_consts::lux,
-  core_pipeline::experimental::taa::{TemporalAntiAliasPlugin, TemporalAntiAliasing},
   prelude::*,
-  render::{mesh::VertexAttributeValues, render_resource::TextureFormat},
+  render::{render_resource::TextureFormat},
 };
 #[cfg(feature = "atmosphere")]
-use bevy::{time::Stopwatch, utils::Duration};
+use bevy::time::Stopwatch;
 
 #[cfg(feature = "atmosphere")]
 use bevy_atmosphere::prelude::*;
@@ -45,7 +47,7 @@ pub fn pirates_app(title: &str) -> App {
         .set(WindowPlugin {
           primary_window: Some(Window {
             title: title.to_string(),
-            resolution: (1200., 600.).into(),
+            resolution: (1200, 600).into(),
             ..Default::default()
           }),
           ..default()
@@ -69,7 +71,7 @@ pub fn pirates_app(title: &str) -> App {
 
   // Improve shadows.
   app
-    .insert_resource(bevy::pbr::DirectionalLightShadowMap { size: 4 * 1024 })
+    .insert_resource(DirectionalLightShadowMap { size: 4 * 1024 })
     .add_plugins(TemporalAntiAliasPlugin)
     // Water
     .insert_resource(WaterSettings {
@@ -519,15 +521,13 @@ pub fn make_camera<'a>(
   #[cfg(not(feature = "atmosphere"))]
   {
     use bevy::{
-      core_pipeline::{bloom::Bloom, tonemapping::Tonemapping},
-      pbr::{Atmosphere, AtmosphereSettings},
-      render::camera::Exposure,
+      camera::Exposure, core_pipeline::{bloom::Bloom, tonemapping::Tonemapping}, pbr::{Atmosphere, AtmosphereSettings}, render::view::Hdr
     };
     cam.insert((
     Camera {
-      hdr: true,
       ..default()
     },
+    Hdr,
     Transform::from_xyz(-1.2, 5.15, 0.0).looking_at(Vec3::Y * 5.0, Vec3::Y),
     Atmosphere::EARTH,
     AtmosphereSettings {

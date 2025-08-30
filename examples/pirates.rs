@@ -7,12 +7,14 @@ use bevy::core_pipeline::prepass::DepthPrepass;
 #[cfg(not(feature = "atmosphere"))]
 use bevy::core_pipeline::Skybox;
 
+use bevy::light::DirectionalLightShadowMap;
+use bevy::mesh::{PlaneMeshBuilder, SphereKind, VertexAttributeValues};
 use bevy::pbr::wireframe::{Wireframe, WireframePlugin};
 use bevy::render::mesh::*;
 use bevy::{
   app::AppExit,
   prelude::*,
-  render::{mesh::VertexAttributeValues, render_resource::TextureFormat},
+  render::{ render_resource::TextureFormat},
 };
 #[cfg(feature = "atmosphere")]
 use bevy::{time::Stopwatch, utils::Duration};
@@ -46,7 +48,7 @@ pub fn pirates_app(title: &str) -> App {
         .set(WindowPlugin {
           primary_window: Some(Window {
             title: title.to_string(),
-            resolution: (1200., 600.).into(),
+            resolution: (1200, 600).into(),
             ..Default::default()
           }),
           ..default()
@@ -70,7 +72,7 @@ pub fn pirates_app(title: &str) -> App {
 
   // Improve shadows.
   app
-    .insert_resource(bevy::pbr::DirectionalLightShadowMap { size: 4 * 1024 })
+    .insert_resource(DirectionalLightShadowMap { size: 4 * 1024 })
     // Water
     .insert_resource(WaterSettings {
       height: WATER_HEIGHT,
@@ -288,9 +290,9 @@ impl Ship {
     #[cfg(feature = "debug")]
     {
       lines.line(front, front + normal, 0.0);
-      lines.line_colored(front, right, 0.0, Color::RED);
+      lines.line_colored(front, right, 0.0, Color::srgb(1.0, 0.0, 0.0));
       lines.line(right, left, 0.0);
-      lines.line_colored(left, front, 0.0, Color::GREEN);
+      lines.line_colored(left, front, 0.0, Color::srgb(0.0, 1.0, 0.0));
       lines.line(transform.translation, transform.translation + normal, 0.0);
     }
 

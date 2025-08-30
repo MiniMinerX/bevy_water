@@ -1,7 +1,8 @@
 //! Showcases dynamic ocean material + dynamic Sun/Atmosphere.
 //! Most of the daylight cycle code taken from the examples of `bevy_atmosphere`.
 
-use bevy::pbr::NotShadowCaster;
+use bevy::light::NotShadowCaster;
+use bevy::mesh::PlaneMeshBuilder;
 use bevy::prelude::*;
 use bevy::render::mesh::*;
 
